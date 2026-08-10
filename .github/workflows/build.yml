@@ -1,0 +1,28 @@
+name: Compilar Convite Manager
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+
+      - name: Configurar CMake
+        run: cmake -S . -B build
+
+      - name: Compilar projeto
+        run: cmake --build build --config Release
+
+      - name: Disponibilizar EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: ConviteManager-Windows
+          path: build/Release/ConviteManager.exe
